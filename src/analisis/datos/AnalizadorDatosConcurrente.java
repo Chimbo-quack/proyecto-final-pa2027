@@ -1,4 +1,4 @@
-package analysis;
+package analisis.datos;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -11,15 +11,16 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 
+import interfaz.AnalizadorDatos;
 import utils.Cronometro;
 
-public class AnalizadorDatos {
+public class AnalizadorDatosConcurrente extends AnalizadorDatos{
 
 	private String fPath;
 	private int nregistros;
 	private double media;
 	
-	public AnalizadorDatos(String fPath) {
+	public AnalizadorDatosConcurrente(String fPath) {
 		this.fPath = fPath;
 	}
 	
@@ -61,13 +62,13 @@ public class AnalizadorDatos {
 		while (it.hasNext()) {
 			sum += it.next();
 		}
-		return sum/this.nregistros;
+		return sum/columna.size();
 	}
 	
 	private double mediana(List<Double> columna) {
 		int mitad = (columna.size()/2);
 		double mediana;
-		if(nregistros % 2 == 0) {
+		if(columna.size() % 2 == 0) {
 			//caso par: sumarlos y dividirlos entre 2
 			mediana = ((columna.get(mitad - 1) + columna.get(mitad))/2);
 		}else {
@@ -98,24 +99,24 @@ public class AnalizadorDatos {
 	}
 	
 	private double rango(ArrayList<Double> columna) {
-		return columna.get(nregistros - 1) - columna.get(0);
+		return columna.get(columna.size() - 1) - columna.get(0);
 	}
 	
 	private double q1(ArrayList<Double> columna) {
 		Double q1;
 		// cuando es impar se debe descartar el elemento del centro, como es piso todos los casos son correctos
-		q1 = mediana(columna.subList(0, nregistros/2));
+		q1 = mediana(columna.subList(0, columna.size()/2));
 		return q1;
 	}
 	
 	private double q3(ArrayList<Double> columna) {
 		Double q3;
-		if(nregistros % 2 == 0) {
+		if(columna.size() % 2 == 0) {
 			//caso par: no afecta
-			q3 = mediana(columna.subList(nregistros/2, nregistros));
+			q3 = mediana(columna.subList(columna.size()/2, columna.size()));
 		}else {
 			//caso impar: saltar el centro
-			q3 = mediana(columna.subList((nregistros/2)+2, nregistros));
+			q3 = mediana(columna.subList((columna.size()/2)+2, columna.size()));
 		}
 		return q3;
 	}
@@ -152,13 +153,13 @@ public class AnalizadorDatos {
             
             //Saltamos la primer linea
             br.readLine();
-            
+            System.out.println("Procesando de manera secuencial... ");
             while ((linea = br.readLine()) != null) {
             	count++;
             	// esto nada mas es para ver que hay progreso y no se esta ciclando, cada 1000 registros imprime cuantos se han leido
-            	//if(count % 10000 == 0) {
-            	//	System.out.println("Se han leido "+ count +" registros");
-            	//}
+            	if(count % 100000 == 0) {
+            		System.out.println("Se han leido "+ count +" registros");
+            	}
             	String cols[] = linea.split(",");
             	try{
             		valores.add(Double.parseDouble(cols[numeroCol]));
@@ -184,7 +185,7 @@ public class AnalizadorDatos {
 	public static void main(String args[]) {
 		//AnalizadorDatos a = new AnalizadorDatos("/Users/gerardoev/Downloads/millon_registros.csv");
 		//AnalizadorDatos a = new AnalizadorDatos("/Users/gerardoev/Downloads/64_millones_registros.csv");
-		AnalizadorDatos a = new AnalizadorDatos("/Users/gerardoev/Downloads/archive/2019-Nov.csv");
+		AnalizadorDatosConcurrente a = new AnalizadorDatosConcurrente("/Users/gerardoev/Downloads/archive/2019-Nov.csv");
 		Instant inicio = Cronometro.iniciarCronometro();
 		a.calcularEstadisticas(6);
 		Cronometro.detenerCronometro(inicio);

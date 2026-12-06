@@ -1,4 +1,4 @@
-package analysis;
+package analisis.datos;
 
 import java.util.function.BiConsumer;
 
