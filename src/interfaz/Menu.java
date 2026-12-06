@@ -6,6 +6,7 @@ import java.time.Instant;
 import java.util.Scanner;
 
 import analisis.datos.AnalizadorDatosSecuencial;
+import concurrente.Starter;
 import particionamiento.Consola;
 import particionamiento.CsvException;
 import particionamiento.ParticionamientoSecuencial;
@@ -29,7 +30,7 @@ public class Menu {
 				particionamiento = new ParticionamientoSecuencial(consola);
 				break;
 			}else if(modo == 2) {
-				particionamiento = new ParticionamientoSecuencial(consola);
+				particionamiento = new Starter();
 				break;
 			}else{
 				System.out.print("Modo no valido");
