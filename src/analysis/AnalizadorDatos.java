@@ -146,9 +146,9 @@ public class AnalizadorDatos {
 	
 	private ArrayList<Double> leerColumna(int numeroCol) {
 		ArrayList<Double> valores = new ArrayList<>();
+		int count = 0;
 		try (BufferedReader br = new BufferedReader(new FileReader(fPath))) {
             String linea;
-            int count = 0;
             
             //Saltamos la primer linea
             br.readLine();
@@ -156,9 +156,9 @@ public class AnalizadorDatos {
             while ((linea = br.readLine()) != null) {
             	count++;
             	// esto nada mas es para ver que hay progreso y no se esta ciclando, cada 1000 registros imprime cuantos se han leido
-//            	if(count % 1000 == 0) {
-//            		System.out.println("Se han leido "+ count +" registros");
-//            	}
+            	//if(count % 10000 == 0) {
+            	//	System.out.println("Se han leido "+ count +" registros");
+            	//}
             	String cols[] = linea.split(",");
             	try{
             		valores.add(Double.parseDouble(cols[numeroCol]));
@@ -170,11 +170,12 @@ public class AnalizadorDatos {
             		break;
             	}
             }
-            System.out.println("Registros leidos:" + count);
-            this.nregistros = count;
         } catch (IOException e) {
             System.err.println("Error al leer el archivo: " + e.getMessage());
         }
+
+        System.out.println("Registros leidos:" + count);
+        this.nregistros = count;
 		return valores;
 	}
 	
@@ -182,9 +183,10 @@ public class AnalizadorDatos {
 	
 	public static void main(String args[]) {
 		//AnalizadorDatos a = new AnalizadorDatos("/Users/gerardoev/Downloads/millon_registros.csv");
-		AnalizadorDatos a = new AnalizadorDatos("/Users/gerardoev/Downloads/64_millones_registros.csv");
+		//AnalizadorDatos a = new AnalizadorDatos("/Users/gerardoev/Downloads/64_millones_registros.csv");
+		AnalizadorDatos a = new AnalizadorDatos("/Users/gerardoev/Downloads/archive/2019-Nov.csv");
 		Instant inicio = Cronometro.iniciarCronometro();
-		a.calcularEstadisticas(1);
+		a.calcularEstadisticas(6);
 		Cronometro.detenerCronometro(inicio);
 	}
 }
