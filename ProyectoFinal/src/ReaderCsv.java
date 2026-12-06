@@ -1,36 +1,56 @@
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+
+import Utils.Constants;
 
 public class ReaderCsv {
 
-    public static void divideArchive(String route, String name) {
-        File f1 = new File(route,name);
+    public static void divideArchive(File f1,ExecutorService consumidores) {
+        if (f1 == null) return;
+        Logger logger = Logger.getInstance();
         int CPUs = Runtime.getRuntime().availableProcessors();
-        ExecutorService consumidores = Executors.newCachedThreadPool();
+        System.out.println("CPUs disponibles --> " + CPUs);
+
+        // se crea el folder temporal
+        createDirectoryTemp();
+        
         ArrayList<DivisorCsv> divisorCsvs = createDividers(CPUs);
         executeDividers(divisorCsvs, consumidores);
         
+        // Lee el archivo y divide las filas a los hilos apropiadamente
         try (BufferedReader archivoOrigen = new BufferedReader(new FileReader(f1))) {
             String linea = null;
             int i = 0;
+            // se salta una linea
+            if (Rules.hasHeaders()) {
+                linea = archivoOrigen.readLine();
+            }
             while((linea = archivoOrigen.readLine()) != null) {
                 if (i == CPUs) i = 0;
                 divisorCsvs.get(i++).insertLine(linea);
-            } 
+            }
         } catch (Exception e){
-            System.out.println("Algo falló " + e.getMessage());
+            logger.info("ReaderCsv Algo falló " + e.getMessage());
         } finally {
             stopDivisors(divisorCsvs);
         }
+
         checkIfWrittingFinished(divisorCsvs);
-        consumidores.shutdown();
-        while (!consumidores.isTerminated()) {}
-        System.out.println("Terminated");
+    }
+
+    private static void createDirectoryTemp() {
+        try {
+            Files.createDirectories(Paths.get(Constants.TEMP_DIRECTORY));
+        } catch (IOException e) {
+            Logger.getInstance().info("ReaderCsv - Error al crear la carpeta: " + e.getMessage());
+        }
     }
 
     private static void checkIfWrittingFinished(ArrayList<DivisorCsv> divisorCsvs) {
@@ -70,4 +90,6 @@ public class ReaderCsv {
         }
         return dividers;
     }
+
+    
 }

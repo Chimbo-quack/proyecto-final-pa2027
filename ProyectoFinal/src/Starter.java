@@ -1,29 +1,47 @@
 import java.io.File;
+import java.util.Scanner;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class Starter {
     public static void main(String ...args) {
-        String rutaAbsoluta ="D://archive/";
-        String nombreArchivo1 = "train.csv"; //"Parking_Transactions.csv"
+        
+        // Se crea el pool y el logger se activa
+        ExecutorService consumidores = Executors.newCachedThreadPool();
+        Logger logger = Logger.getInstance();
+        consumidores.execute(logger);
+        File f1 = null;
 
-        File f1 = new File(rutaAbsoluta,nombreArchivo1);
-        int CPUs = Runtime.getRuntime().availableProcessors();
-        long tamaño = 0;
-        System.out.println("Available CPUs --> " + CPUs);
+        // Se obtiene la informacion del usuario
+        try (Scanner scanner = new Scanner(System.in);) {
+            f1 = Rules.getFileFromUser(scanner);
+            Rules.getRules(scanner);
+        } catch (Exception e) {
+            logger.info("Algo ha fallado al obtener la informacion del usuario -> " + e.getMessage());
+        }
+
+        // separa los archivos
+        System.out.println("----- Separando Archivos -----");
         long inicio = System.currentTimeMillis();
-        if (f1.exists() && f1.isFile()) {
-            tamaño =  f1.length();
-        }
-        System.out.println("Tamaño en kilobytes "+ (tamaño));
-
-        if (!f1.exists()) {
-            throw new IllegalArgumentException("No archivo");
-        }
-
-        ReaderCsv.divideArchive(rutaAbsoluta, nombreArchivo1);
-
+        ReaderCsv.divideArchive(f1, consumidores);
         long end = System.currentTimeMillis();
-
+        System.out.println("----- Archivos listos -----");
         System.out.println("Tiempo de ejecucion: " + (end - inicio));
 
+        //une los archivos
+        System.out.println("\n----- Juntando Archivos -----");
+        long inicio2 = System.currentTimeMillis(); 
+        AppendArchives.appendFiles();
+        long end2 = System.currentTimeMillis();
+        System.out.println("----- Archivo output listo -----");
+        System.out.println("Tiempo de ejecucion: " + (end2 - inicio2));
+
+        System.out.println("Tiempo Total: " + (end2 - inicio));
+        logger.stopWritting();
+        consumidores.shutdown();
+        while (!consumidores.isTerminated()) {}
+        System.out.println("Programa terminado");
     }
+
+    
 }

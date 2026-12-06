@@ -12,11 +12,12 @@ public class DivisorCsv implements Runnable{
     private String archiveName;
     private boolean stop;
     private boolean isItOver;
-    public static String reglas;
+    private Logger logger;
 
     public DivisorCsv(int size, int position) {
         almacenTemporal = new ArrayBlockingQueue<>(size);
         this.archiveName = Constants.TEMP_ARCHIVE + position + Constants.CSV_EXTENSION;
+        logger = Logger.getInstance();
     }
 
     public void insertLine(String line) {
@@ -41,7 +42,7 @@ public class DivisorCsv implements Runnable{
                 //Thread.sleep(100);
             }
         } catch (Exception e) {
-            System.out.println("Falla en la escritura del temporal [" + archiveName + "] con mensaje " + e.getMessage());
+            logger.info("Falla en la escritura del temporal [" + archiveName + "] con mensaje " + e.getMessage());
         } finally {
             System.out.println("Terminó --> " + archiveName);
         }
@@ -51,8 +52,9 @@ public class DivisorCsv implements Runnable{
     private void getFromQueueAndInsert(BufferedWriter archiveDes) throws IOException {
         while (!this.almacenTemporal.isEmpty()) {
             String value = almacenTemporal.remove();
-            // se debe agregar logica de seleccion
-            archiveDes.write(value + "\n");
+            String[] arr = value.split(",");
+            if (!Rules.applyRule(arr)) continue;
+            archiveDes.write(Rules.selectColumns(value, arr));
         }
     }
 
