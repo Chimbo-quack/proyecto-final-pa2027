@@ -53,8 +53,14 @@ public class DivisorCsv implements Runnable{
         while (!this.almacenTemporal.isEmpty()) {
             String value = almacenTemporal.remove();
             String[] arr = value.split(",");
-            if (!Rules.applyRule(arr)) continue;
-            archiveDes.write(Rules.selectColumns(value, arr));
+            try {
+                if (!Rules.applyRule(arr)) continue;
+                value = Rules.selectColumns(value, arr);
+            } catch (Exception e) {
+                logger.info("Error al procesar [" + value +"] mensaje -> " + e.getMessage());
+                continue;
+            }
+            archiveDes.write(value);
         }
     }
 
