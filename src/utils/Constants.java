@@ -1,4 +1,4 @@
-package concurrente.Utils;
+package utils;
 
 public class Constants {
     private Constants() {}

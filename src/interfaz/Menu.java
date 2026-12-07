@@ -6,10 +6,10 @@ import java.time.Instant;
 import java.util.Scanner;
 
 import analisis.datos.AnalizadorDatosSecuencial;
-import concurrente.Starter;
 import particionamiento.Consola;
 import particionamiento.CsvException;
 import particionamiento.ParticionamientoSecuencial;
+import particionamiento.concurrente.Starter;
 import utils.ArchivoManejador;
 import utils.Cronometro;
 

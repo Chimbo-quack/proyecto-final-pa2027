@@ -1,4 +1,4 @@
-package concurrente;
+package particionamiento.concurrente;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;

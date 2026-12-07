@@ -1,4 +1,4 @@
-package concurrente;
+package particionamiento.concurrente;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 
-import concurrente.Utils.Constants;
+import utils.Constants;
 
 public class ReaderCsv {
 

@@ -1,4 +1,4 @@
-package concurrente;
+package particionamiento.concurrente;
 
 import java.io.BufferedReader;
 import java.io.File;

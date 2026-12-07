@@ -1,4 +1,4 @@
-package concurrente;
+package particionamiento.concurrente;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -6,7 +6,7 @@ import java.io.FileWriter;
 import java.time.Instant;
 import java.util.concurrent.ArrayBlockingQueue;
 
-import concurrente.Utils.Constants;
+import utils.Constants;
 
 public class Logger implements Runnable {
     
