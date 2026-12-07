@@ -1,0 +1,8 @@
+2026-12-06T23:52:51.966Z : Algo ha fallado al obtener la informacion del usuario -> Stream closed
+2026-12-06T23:52:52.089Z : AppendArchives - Falla en la escritura del output con mensaje null
+2026-12-06T23:53:07.957Z : Algo ha fallado al obtener la informacion del usuario -> Stream closed
+2026-12-06T23:53:08.036Z : AppendArchives - Falla en la escritura del output con mensaje null
+2026-12-06T23:54:34.002Z : Algo ha fallado al obtener la informacion del usuario -> Stream closed
+2026-12-06T23:54:34.082Z : AppendArchives - Falla en la escritura del output con mensaje null
+2026-12-06T23:55:33.155Z : Algo ha fallado al obtener la informacion del usuario -> Stream closed
+2026-12-06T23:55:33.236Z : AppendArchives - Falla en la escritura del output con mensaje null

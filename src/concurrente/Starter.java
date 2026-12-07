@@ -3,7 +3,6 @@ package concurrente;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.InputStreamReader;
-import java.util.Scanner;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -21,7 +20,8 @@ public class Starter extends Particionamiento {
         File f1 = null;
 
         // Se obtiene la informacion del usuario
-        try (BufferedReader scanner = new BufferedReader(new InputStreamReader(System.in))) {
+        BufferedReader scanner = new BufferedReader(new InputStreamReader(System.in));
+        try {
             f1 = Rules.getFileFromUser(scanner);
             Rules.getRules(scanner);
         } catch (Exception e) {
