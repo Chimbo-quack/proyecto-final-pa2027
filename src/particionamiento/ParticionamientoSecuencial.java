@@ -4,6 +4,7 @@ import java.io.File;
 import java.util.Scanner;
 
 import interfaz.Particionamiento;
+import utils.Consola;
 
 //devuelve el path del archivo de salida
 public class ParticionamientoSecuencial extends Particionamiento{

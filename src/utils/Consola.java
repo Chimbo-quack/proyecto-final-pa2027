@@ -1,11 +1,16 @@
-package particionamiento;
+package utils;
 
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
-import utils.ArchivoManejador;
+import particionamiento.ConsultaCsv;
+import particionamiento.CsvException;
+import particionamiento.Filtro;
+import particionamiento.ProcesadorSecuencial;
+import particionamiento.CsvException.ConsultaInvalida;
+import particionamiento.ProcesadorSecuencial.Resultado;
 
 public class Consola {
 
